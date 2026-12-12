@@ -1,10 +1,10 @@
 {
-  "appVersion": "1.0.3.2",
-  "revision": "2026-11-22.4",
+  "appVersion": "1.0.3.3",
+  "revision": "2026-12-12.1",
   "browser": "151.0.7922.34",
   "missingScreenshots": [],
-  "sections": 55,
-  "sourceCommit": "5164ae8920c495adcd069579c029ff4dbaf005f3",
+  "sections": 64,
+  "sourceCommit": "20a129ffa65628f7b513afae8664883b8f5cc8cc",
   "checks": [
     "Offline HTML, anchors, images and width 390px: pass",
     "Offline HTML, anchors, images and width 1280px: pass"
@@ -90,7 +90,7 @@
     },
     {
       "id": "contents",
-      "mm": 255.45934244791667
+      "mm": 245.93434244791663
     },
     {
       "id": "getting-started",
@@ -222,7 +222,7 @@
     },
     {
       "id": "additional-announcements",
-      "mm": 217.0699544270833
+      "mm": 211.87750651041665
     },
     {
       "id": "dynamic-tags",
@@ -246,7 +246,7 @@
     },
     {
       "id": "cruise-timing",
-      "mm": 110.876953125
+      "mm": 124.25908203124999
     },
     {
       "id": "route-tags",
@@ -270,7 +270,7 @@
     },
     {
       "id": "tweaks-timing",
-      "mm": 259.9117838541667
+      "mm": 254.71933593749998
     },
     {
       "id": "tweaks-compatibility",
@@ -303,6 +303,42 @@
     {
       "id": "pack-selection",
       "mm": 173.93873697916663
+    },
+    {
+      "id": "advanced-tweaks",
+      "mm": 239.69182942708332
+    },
+    {
+      "id": "advanced-tweaks-general",
+      "mm": 180.33834635416667
+    },
+    {
+      "id": "advanced-tweaks-music",
+      "mm": 170.86295572916666
+    },
+    {
+      "id": "advanced-tweaks-departure",
+      "mm": 240.49384765624998
+    },
+    {
+      "id": "advanced-tweaks-seatbelts",
+      "mm": 172.79772135416667
+    },
+    {
+      "id": "advanced-tweaks-landing",
+      "mm": 170.87535807291667
+    },
+    {
+      "id": "advanced-tweaks-milestones",
+      "mm": 180.33834635416667
+    },
+    {
+      "id": "advanced-tweaks-elapsed",
+      "mm": 176.96490885416665
+    },
+    {
+      "id": "advanced-tweaks-bands",
+      "mm": 207.09847005208334
     }
   ]
 }

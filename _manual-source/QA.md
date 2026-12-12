@@ -1,5 +1,13 @@
 # Manual verification
 
+## Revision 2026-12-12.1 — Advanced Tweaks
+
+- Built the v1.0.3.3 HTML and PDF with Node 24.22.1 and Chromium 151.0.7922.34. Appendix H occupies pages 56-64. The original 55 section IDs and page numbers are unchanged.
+- Compared the rendered tables with the application guide. All 50 unique setting names, defaults and ranges match. Checked that each identifier appears on its expected PDF page. H4 distinguishes the default of zero from the 18,000 ft example.
+- Verified all 64 PDF headings and footers, 62 contents entries, 237 link annotations, bookmarks covering every page, tagged structure, 30 announcement types and twelve matching screenshot assets. The tallest section measures 259.79 mm against the 260 mm limit.
+- Rendered all 64 pages with Poppler. Compared the original page bodies with the preceding edition. Pages 1, 2, 8, 32-35, 41 and 46-47 changed. The other 45 match. Reviewed the changed pages and new appendix for readable tables, clipping and footer clearance.
+- Passed offline and local HTTP checks at 390 and 1280 px. Tested all contents links, six README anchors, twelve full-size image links and a byte-identical PDF download. No browser errors. No live simulator tests or publication.
+
 ## Revision 2026-11-22.4: Fenix V3 appendix
 
 - Moved former section 3a to Appendix G on page 55. Removed its cover Start here entry and updated all three incoming references to name the appendix. Preserved `pack-selection`, so existing links still resolve. Searched repository Markdown for obsolete section references; README requires no wording change for this move.

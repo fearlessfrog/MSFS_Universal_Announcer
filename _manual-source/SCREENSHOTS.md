@@ -1,6 +1,6 @@
 # Screenshot inventory
 
-Revision 2026-11-22.4, application v1.0.3.2: twelve images across the 55-page manual. Nine earlier captures retain their bytes; three replacement captures show the current Generated tab, Roles dialog and Simulators section at native resolution as lossless PNGs. Included source/output hashes match. HTML provides full-size links.
+Revision 2026-12-12.1, application v1.0.3.3. The 64-page manual retains all twelve captures from the preceding edition on their original pages. Source and output hashes match. HTML provides full-size links. Appendix H uses text and tables.
 
 ## Included captures
 
@@ -15,7 +15,7 @@ Revision 2026-11-22.4, application v1.0.3.2: twelve images across the 55-page ma
 | `09-chaseplane.png` | 18 | Retained supplied General Functionality > Enable 3rd party plugins setting. |
 | `15-roles-current.png` | 23 | Native-resolution crop (494 x 226) of the current Debug-build Roles dialog, Default/Edge with both roles Automatic / fallback. No assignments changed. |
 | `10-discord-channels.png` | 4 | Retained supplied Announcement Hangar screenshot showing both compatible pack categories. |
-| `11-tweaks.png` | 46 | Complete 820 x 1303 image supplied by the maintainer on 6 November, saved unchanged from the clipboard and visually matched to the attachment. Caption distinguishes saved example values (7,000/5,000 ft, six minutes, 1.11g and NOAA live) from defaults. |
+| `11-tweaks.png` | 46 | Complete 820 x 1303 image supplied by the maintainer on 6 November, saved unchanged from the clipboard and visually matched to the attachment. Caption distinguishes saved example values (7,000/5,000 ft, six minutes, 1.11g and NOAA live) from defaults. This image predates Advanced… and the E1 text locates the button below Destination weather source. |
 | `14-generated-current.png` | 20 | Native-resolution content crop (750 x 1149) of the current Debug-build Generated tab with Temporary TTS, all text sources and Default selected for editing. Saved example choices, not fresh-install defaults. |
 | `16-simulators-current.png` | 51 | Native-resolution crop (762 x 235) of the current Integrations tab showing the Simulators group, Auto, port 8086 and Aircraft switches. |
 

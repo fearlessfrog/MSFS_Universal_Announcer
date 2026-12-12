@@ -1,5 +1,13 @@
 # Research and verification ledger
 
+## Revision 2026-12-12.1 — Advanced Tweaks
+
+The application baseline is `D:\code\UniversalAnnouncer`, branch `x-plane`, commit `20a129ffa65628f7b513afae8664883b8f5cc8cc` (v1.0.3.3). Appendix H follows `docs/ADVANCED_TWEAKS.md`. Its eight groups contain 6, 6, 8, 5, 4, 6, 6 and 9 settings respectively. All 50 names, defaults and ranges agree with `AdvancedTweaks.cs`.
+
+- Checked placement, filtering, validation, reset scope and the two-stage save against `SettingsForm.CustomTags.cs`, `SettingsForm.cs`, `AdvancedTweaksDialog.cs` and English `Strings.resx`. The catalog validates increasing groups and stores overrides under `AdvancedTweaks`.
+- Checked the AGL input bounds in `SettingsForm.Designer.cs` and the altitude selection, rejected AGL readings, strict arrival speed, cruise checks and rounding in `AnnouncementStateMachine.cs`. The positive indicated threshold replaces only the AGL test. H4 uses 18,000 ft as a worked example for a flight climbing to 30,000 ft. The default override is zero.
+- Retained the earlier Tweaks image and described the button below the weather controls. The app checkout serves as a reference only. Prior live simulator checks and limitations remain as recorded below.
+
 ## Revision 2026-11-22.4: Fenix V3 appendix
 
 At the maintainer's request, moved former section 3a into Appendix G and removed its cover Start here entry. Updated incoming references to identify the appendix while retaining `pack-selection` for existing links. Compatibility and selection behavior remain unchanged; README has no section-number reference requiring an edit. Source baseline and live-check limitations remain unchanged.

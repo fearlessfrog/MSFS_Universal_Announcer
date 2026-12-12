@@ -147,7 +147,7 @@ With the engines running, the selected takeoff light signal triggers Crew Seats 
 
 ### Climb and cruise
 
-After Takeoff waits until the aircraft is airborne above the takeoff detection height, normally 3,000 ft above ground, and the post-takeoff delay has elapsed. It is not an immediate wheels-up call.
+By default, After Takeoff requires a height greater than 3,000 ft above ground and a wait of at least two minutes after liftoff. You can [change the delay or use indicated altitude](#advanced-tweaks-departure).
 
 Enable optional calls on **Announcements**. **Cabin service** and **Descent started** are separate from the captain’s cruise/descent calls; **Seatbelt sign off**, **Dim lights for landing** and **Deboarding complete** add further cabin calls. New automatic types need enabling when upgrading. See [additional announcements](#additional-announcements). Files such as `CruiseElapsed50Percent.ogg` are scheduled against elapsed flight time and the planned duration. They are not triggered by being halfway along the route on a map. SimBrief supplies the planned flight time.
 
@@ -157,7 +157,7 @@ Seatbelt announcements depend on signals exported by the aircraft. Many aircraft
 
 During the arrival sequence, sustained descent below the configured **indicated altitude**, normally 10,000 ft, or switching on landing lights during descent/approach can trigger the descent seatbelt call. Crew Seats for Landing normally uses 3,000 ft above ground, descent, and landing lights. These are detection settings, not instructions for operating your aircraft.
 
-After landing, slow below **15 knots**. The current code also requires the arrival sequence to have been recognized before After Landing plays. An optional **AfterLanding delay (min)** can postpone it further. Retracting spoilers alone is not the current trigger.
+After Landing normally plays when the app has recognized the arrival sequence and ground speed drops below **15 knots**. You can [change the speed threshold](#advanced-tweaks-landing). The optional **AfterLanding delay (min)** starts when the conditions are met. Retracting spoilers alone does not trigger the call.
 
 Landing music can follow. Once parked with engines off and the parking brake set, Disarm Doors can play. With that complete, beacon off or GSX deboarding starts the disembarkation call.
 
@@ -736,7 +736,7 @@ In templates, `##Role: Pilot` and `##Role: FA` select crew roles. `##Voice: Edge
 
 - [Project help and current download links](https://fearlessfrog.github.io/MSFS_Universal_Announcer/)
 - [Generated playback modes](#generation-modes), [recording refresh](#generation-refresh) and [X-Plane 12 appendix](#xplane-setup)
-- [Flight steps](#flight-steps), [dynamic tags](#dynamic-tags), [filename tags](#file-tags), [aircraft families](#aircraft-families) and [Tweaks settings](#tweaks)
+- [Flight steps](#flight-steps), [dynamic tags](#dynamic-tags), [filename tags](#file-tags), [aircraft families](#aircraft-families), [Tweaks](#tweaks) and [Advanced Tweaks](#advanced-tweaks)
 - [Announcement Hangar Discord](https://discord.com/invite/P8ZYJgH3ZF)
 - [Bug reports](https://github.com/fearlessfrog/MSFS_Universal_Announcer/issues)
 
@@ -745,7 +745,7 @@ Older reference pages describe earlier versions in places. This manual's app ver
 <!-- page: flight-steps | A1. Flight steps: departure -->
 ## Flight steps: departure
 
-This reference covers v1.0.3.2. GSX and landing ratings are MSFS-only; X-Plane uses the shared sequence with its [boarding and hold rules](#xplane-flight). The three flight-step pages cover all 30 announcement types, including manual-only calls. Add `.ogg` to the names below. Calls must be enabled on **Announcements** and have a matching recording or generated replacement. AGL means height above ground; MSL means altitude above sea level. Timing is subject to audio finishing and announcement spacing.
+These three tables cover all 30 calls in v1.0.3.3, including manual calls. Times and thresholds are defaults. See [Advanced Tweaks](#advanced-tweaks) for overrides. Enable calls on **Announcements** and supply a recording or generated replacement. Add `.ogg` to the names below. Audio and spacing can delay playback. AGL means height above ground and MSL means altitude above sea level. GSX and landing ratings are MSFS-only. See [X-Plane boarding and holds](#xplane-flight).
 
 | File name | Trigger and timing |
 | --- | --- |
@@ -754,13 +754,13 @@ This reference covers v1.0.3.2. GSX and landing ratings are MSFS-only; X-Plane u
 | `BoardingMusic` | Loops between welcome calls until Boarding Complete. Can start during boarding even when the first welcome is skipped. |
 | `DepartureDelayed` | During boarding, after a welcome and before Boarding Complete, when the SimBrief scheduled departure is overdue by the configured threshold (normally 10 minutes). Once per boarding session. |
 | `BoardingComplete` | On ground when the beacon changes to on, or available GSX boarding reports state 6. Stops boarding music. |
-| `ArmDoors` | On ground with engines running or groundspeed above 1 knot. Waits for Boarding Complete to finish if it has played. The automatic Arm Doors tweak instead schedules it 30 seconds after Boarding Complete finishes. |
+| `ArmDoors` | On ground with engines running or ground speed above 1 knot. Waits for Boarding Complete to finish if it has started. Automatic arming adds a [30-second timer](#advanced-tweaks-departure) after it finishes. Movement or engine start can qualify sooner. |
 | `PreSafetyBriefing` | Arm Doors has finished, audio is idle and engines are running. |
 | `SafetyBriefing` | Pre-Safety Briefing has finished and audio is idle. |
 | `CabinDimTakeoff` | At least 10 seconds after Safety Briefing finishes, while dark and before After Takeoff. Uses a SimBrief-based darkness calculation where available, otherwise simulator local-time daylight detection. |
 | `CrewSeatsTakeoff` | On ground, engines running, Safety Briefing handled and the selected light on: landing lights by default, or strobes via Tweaks. |
 | `CallCabinSecureTakeoff` | Still on ground, audio idle, at least 5 seconds after Crew Seats Takeoff finishes. |
-| `AfterTakeoff` | Airborne above the configured takeoff height (normally 3,000 ft AGL), at least 2 minutes after the detected ground-to-air transition. |
+| `AfterTakeoff` | Airborne above 3,000 ft AGL and at least 2 minutes after liftoff. A positive [indicated altitude override](#advanced-tweaks-departure) replaces the AGL test. |
 
 With GSX enabled but unavailable, the app can fall back to the logo light. For a deliberate non-GSX workflow, disable GSX integration. GSX requesting boarding (state 4) is not the same as active boarding (state 5).
 
@@ -769,7 +769,7 @@ For the arrival sequence, continue to [Flight steps: arrival](#flight-steps-arri
 <!-- page: flight-steps-arrival | A2. Flight steps: arrival -->
 ## Flight steps: arrival
 
-Normal calls play once per flight unless noted. Optional pilot and cruise calls need enabling. Thresholds below are the current defaults; see the [Tweaks reference](#tweaks) for settings and ranges.
+Calls play once per flight unless noted. Enable optional pilot and cruise calls first. The tables show defaults. See [Tweaks](#tweaks), [seatbelts](#advanced-tweaks-seatbelts) and [landing settings](#advanced-tweaks-landing) for adjustments.
 
 | File name | Trigger and timing |
 | --- | --- |
@@ -790,7 +790,7 @@ For optional `LandingGreat.ogg` / `LandingTerrible.ogg`, see [landing reactions]
 <!-- page: additional-announcements | A3. Additional cabin announcements -->
 ## Additional cabin announcements
 
-Enable the new automatic types individually on **Announcements** when upgrading. Each still needs suitable audio or generated speech. These calls supplement the existing sequence; they do not replace the captain’s announcements or percentage cruise calls.
+Enable each new automatic call on **Announcements** when upgrading. Each needs audio or generated speech. These calls supplement pilot and percentage calls. The table shows [default cruise triggers](#advanced-tweaks-milestones).
 
 | Filename / panel name | When it plays |
 | --- | --- |
@@ -975,7 +975,9 @@ Origin is used for `BoardingWelcome`, `BoardingWelcomePilot`, `BoardingMusic`, `
 
 Use `CruiseElapsed1Percent.ogg` through `CruiseElapsed100Percent.ogg`, or corresponding `.txt` templates. `Cruise.ogg` is an alias at 50%. Enable **CruiseElapsed**. This measures elapsed simulator air time against planned duration, not map distance.
 
-For plans of 45-59, 30-44, 20-29 and under 20 minutes, milestones are shifted earlier by 12, 14, 18 and 22 percentage points respectively; plans of 60 minutes or more have no shift. Milestones of 40% or above are suppressed below 10,000 ft AGL or when descending faster than 500 ft/min. When several thresholds are crossed together, the highest available eligible call wins; every intermediate file is not guaranteed to play.
+By default, the app moves milestones earlier by 12 percentage points for plans of 45-59 minutes, 14 for 30-44, 18 for 20-29 and 22 for shorter flights. Plans of 60 minutes or more have no shift. The app rounds the planned duration to minutes first. See [short-flight compensation](#advanced-tweaks-bands).
+
+The default [cruise audio settings](#advanced-tweaks-elapsed) suppress milestones of 40% or higher below 10,000 ft AGL or when descending faster than 500 ft/min. If several milestones are crossed together, the highest available eligible call wins. [Top of descent](#advanced-tweaks-milestones) uses actual elapsed progress without the shift.
 
 <!-- page: route-tags | C3. Route Tags -->
 ## Route Tags
@@ -1096,30 +1098,30 @@ For basic folder setup see [Set up and preview sounds](#sound-files). For the su
 <!-- page: tweaks | E1. Tweaks: settings overview -->
 ## Tweaks: settings overview
 
-Open **Settings > Tweaks**. This expanded window shows all controls; a smaller window may need scrolling. The following pages explain the settings and their defaults.
+Open **Settings > Tweaks**. For [Advanced Tweaks](#advanced-tweaks), scroll below **Destination weather source** to **Advanced…**. This earlier screenshot predates the button.
 
 <!-- screenshot: tweaks -->
 
 <!-- page: tweaks-timing | E2. Tweaks: timing and music -->
 ## Tweaks: timing and music
 
-These settings adjust the [flight steps](#flight-steps); keep the relevant calls enabled on **Announcements**. Use **Apply** to save or **OK** to save and close. Some compatibility/reaction controls save immediately, so Cancel does not undo every change.
+Keep calls enabled on **Announcements**. Timings and triggers below assume [Advanced Tweaks](#advanced-tweaks) defaults. **Apply** saves and **OK** also closes Settings. Some compatibility and reaction controls save immediately.
 
 | Setting | What it changes |
 | --- | --- |
 | Boarding Welcome Repeat Interval (min) | Default **5**, range **1-60 minutes**. Spaces welcome calls during boarding. The interval is measured from the previous welcome's completion. The optional pilot welcome normally takes the first repeat slot. |
-| Altitude AGL for TakeOff Detection (ft) | Default **3,000**, range **500-10,000 ft**. AfterTakeoff waits until above this height and at least 2 minutes after liftoff. Despite the label, this is the announcement threshold, not the moment the wheels leave the ground. |
+| Altitude AGL for TakeOff Detection (ft) | Default **3,000 ft**, range **500-2,147,483,647 ft**. AfterTakeoff requires a higher reading and the [delay](#advanced-tweaks-departure). A threshold of 100,000 ft or more prevents the call in AGL mode. |
 | Descent Detection Altitude (ft) | Default **10,000 ft indicated**. The altitude path for DescentSeatbelts needs altitude below this value and descent faster than 500 ft/min for 10 seconds. Landing lights switching on provide another trigger. Maximum **50,000 ft**; the UI keeps this value at or above Crew Seat Landing AGL. |
 | Crew Seat Landing AGL (ft) | Default **3,000**, range **500-50,000 ft**. CrewSeatsLanding needs height below this value, descent faster than 300 ft/min and landing lights on. The later cabin-secure call uses this height plus 2,000 ft. |
 | Use Landing Lights for CrewSeatsTakeoff (instead of Strobe Lights) | Default **on**. Uses landing lights for the takeoff crew-seating call. Turn it off to use strobes instead. Ground state, running engines and the safety-briefing requirement still apply. |
 | Enable Music Resume (Boarding and AfterLanding) when interrupted | Default **on**. Resumes interrupted music from its saved position after automatic calls. With it off, music restarts instead. Manual panel calls and Seatbelt interruptions resume the selected music after the queue/delay; Stop cancels that resume. |
 | Use BoardingMusic when AfterLandingMusic is missing | Default **off**. Reuses a matching BoardingMusic file if no AfterLandingMusic is found after the normal airline and enabled Default lookup. It does not replace an available arrival track. |
 | Departure delay threshold (min) | Default **10**, range **1-180 minutes**. Allows DepartureDelayed once during boarding when this late against SimBrief's scheduled departure. It compares the computer's current UTC time with the plan, not the simulator clock. |
-| AfterLanding delay (min) | Default **0** (no extra delay), range **0-30 minutes**. Starts a wait when the normal AfterLanding conditions are first met, including groundspeed below 15 knots. The timer does not start at touchdown. |
+| AfterLanding delay (min) | Default **0**, range **0-30 minutes**. Starts when all arrival conditions are met, including ground speed below the [configured limit](#advanced-tweaks-landing) (default 15 knots). Touchdown alone does not start it. |
 | Skip First BoardingWelcome | Default **off**. Suppresses the immediate welcome when boarding starts. Music can start, and the welcome can play after the repeat interval. It does not disable welcomes for the whole flight. |
-| Arm Doors after Boarding Complete Automatically | Default **off**. Schedules ArmDoors 30 seconds after BoardingComplete finishes, while still on the ground. Engine start or movement can trigger the normal ArmDoors call sooner; the timer does not force a second call. |
+| Arm Doors after Boarding Complete Automatically | Default **off**. Schedules ArmDoors on the ground [30 seconds after BoardingComplete](#advanced-tweaks-departure) finishes. Engine start or movement can trigger it sooner. The timer never forces a second call. |
 
-For a quieter start to boarding, enable **Skip First BoardingWelcome**. To remove repeated welcome calls entirely, use the announcement controls rather than expecting this checkbox to do it.
+Use **Skip First BoardingWelcome** for a quieter start. Disable the call on **Announcements** to stop all repeats.
 
 <!-- page: tweaks-compatibility | E3. Tweaks: compatibility and landing reactions -->
 ## Tweaks: compatibility and landing reactions
@@ -1321,3 +1323,205 @@ Choose a rule set only if the pack needs different matching behavior. The overri
 - **Fenix V3:** matching conditions ranked by specificity within the selected numbered group. The group persists through restarts and turnarounds; if it has no eligible recording, the app tries group zero, including unnumbered files. Changing the active pack/rules or reconnecting the simulator starts a new selection session. Reopening the panel does not.
 
 Both rule sets support old and new filenames. Neither changes your Default fallback or TTS settings. See [shared names and Fenix tags](#fenix-tags) for aliases and [variant choices](#tweaks-selection) for per-announcement randomization.
+
+<!-- page: advanced-tweaks | H1. Using Advanced Tweaks -->
+## Using Advanced Tweaks
+
+Use **Settings > Tweaks > Advanced…** to change when announcements can play. Scroll below **Destination weather source** if you cannot see the button. These settings apply across flights and simulators.
+
+> A change can make a call play unexpectedly or prevent it altogether. Try one change at a time. Use **Reset selected** to return to the default.
+
+### Try an earlier arrival announcement
+
+1. In **Filter settings**, type `after_landing_ground_speed_knots` or part of the name.
+2. Select the row to read its purpose, default and range. Click the **Value** cell and change **15** to **25**. Bold rows show values that differ from the defaults.
+3. Choose **OK** in Advanced Tweaks. Then choose **Apply** or **OK** in Settings to save.
+
+On the ground, AfterLanding can now play **below 25 knots** once the [landing sequence](#advanced-tweaks-landing) has progressed far enough. At exactly 25 knots it still waits. Any [AfterLanding delay](#tweaks-timing) starts when all conditions are met.
+
+### Correct or undo a change
+
+- Knots and seconds accept decimals. Use whole numbers for other units. The daylight start must precede the end. Flight duration boundaries must increase strictly. If a value is invalid, **OK** reveals its row even when filtered out.
+- **Cancel** in Advanced Tweaks discards edits from that visit. Cancelling or closing Settings discards all unapplied advanced edits.
+- **Reset selected** restores one value. **Reset all** asks for confirmation and includes hidden rows. Save resets with the same two steps as edits.
+
+### When changes take effect
+
+The app checks saved values on its next evaluation. A shorter wait can make a pending call eligible immediately. Existing deadlines and cooldowns keep their end times. Completed calls and milestones stay complete. Flight phase, audio spacing and other conditions can still delay playback.
+
+### Saved values
+
+The app saves only overrides under `AdvancedTweaks` in `%APPDATA%\UniversalAnnouncer\config.json`. Missing or invalid values use their defaults. If daylight hours or flight duration boundaries are out of order in the file, the app restores the defaults for that entire group.
+
+### Find a setting
+
+[Flight guards](#advanced-tweaks-general) · [Boarding and music](#advanced-tweaks-music) · [Departure](#advanced-tweaks-departure) · [Seatbelts](#advanced-tweaks-seatbelts) · [Landing](#advanced-tweaks-landing)<br>
+[Cruise milestones](#advanced-tweaks-milestones) · [Cruise elapsed announcements](#advanced-tweaks-elapsed) · [Short-flight compensation](#advanced-tweaks-bands)
+
+<!-- page: advanced-tweaks-general | H2. General and flight guards -->
+## General and flight guards
+
+The app checks for activity before starting the sequence. It stops departure calls once the simulator reports the aircraft off the ground and both airborne minimums are met.
+
+| Setting | Default (range) | Effect |
+| --- | --- | --- |
+| `global_announcement_delay_seconds` | **10**<br>(0-3,600) | Minimum spacing between announcements. Priority interruptions still bypass this delay. |
+| `flight_activity_ground_speed_knots` | **0.1**<br>(0-200) | Movement above this speed can start processing without lights, engines or boarding activity. |
+| `airborne_min_agl_feet` | **50**<br>(0-50,000) | Minimum height above ground for the airborne guard. |
+| `airborne_min_ground_speed_knots` | **50**<br>(0-200) | Minimum ground speed for the airborne guard. |
+| `logo_reset_max_agl_feet` | **1000**<br>(0-50,000) | Ignore logo light reset transitions above this height. A higher ceiling can allow more reset attempts. |
+| `logo_reset_debounce_seconds` | **5**<br>(0-3,600) | How long the logo light must stay off before an eligible turnaround reset. Short times can admit electrical glitches. |
+
+### Choosing thresholds
+
+A runway bump can briefly raise the reported height above ground (AGL). A very low height threshold may stop departure calls too soon. A speed threshold above the aircraft’s usual climb speed can leave those calls active.
+
+The logo light settings affect a turnaround reset. They do not change the [boarding signal](#departure) used to start the welcome.
+
+<!-- page: advanced-tweaks-music | H3. Boarding and music -->
+## Boarding and music
+
+Use [Tweaks > Boarding Welcome Repeat Interval](#tweaks-timing) to space welcome calls. The first two settings below control when DepartureDelayed can play during boarding.
+
+| Setting | Default (range) | Effect |
+| --- | --- | --- |
+| `boarding_cadence_seconds` | **60**<br>(0-3,600) | Minimum gap from the last boarding call before a departure delay announcement. The welcome repeat interval is separate. |
+| `departure_delay_min_music_seconds` | **60**<br>(0-3,600) | Time from boarding music activation before a departure delay announcement may interrupt music. |
+| `boarding_music_restart_seconds` | **1**<br>(1-3,600) | Minimum time between starts of looping boarding music. |
+| `boarding_music_resume_seconds` | **1**<br>(0-3,600) | Delay before a scheduled boarding music resume after an interruption. |
+| `after_landing_music_restart_seconds` | **1**<br>(1-3,600) | Minimum time between starts of looping arrival music. |
+| `after_landing_music_resume_seconds` | **1**<br>(0-3,600) | Delay before scheduled arrival music resumes. Music still resumes immediately after DisarmDoors. |
+
+### Restart or resume
+
+A **restart** starts another loop of a track. If the restart interval exceeds the track length, you can hear a gap between loops.
+
+A **resume** brings the music back after an interruption. The delays above control when it returns. [Enable Music Resume](#tweaks-timing) controls whether it continues from the saved position or starts from the beginning.
+
+<!-- page: advanced-tweaks-departure | H4. Departure -->
+## Departure
+
+These settings adjust the [departure sequence](#flight-steps). The daylight hours apply to both departure and arrival when the app cannot determine the sun’s position.
+
+| Setting | Default (range) | Effect |
+| --- | --- | --- |
+| `arm_doors_ground_speed_knots` | **1**<br>(0-200) | Ground speed above which ArmDoors can play even with engines off. Engine start still qualifies independently. |
+| `arm_doors_after_boarding_complete_seconds` | **30**<br>(0-3,600) | Delay after BoardingComplete finishes when automatic door arming is enabled. Movement or engine start can trigger it earlier. |
+| `cabin_dim_takeoff_delay_seconds` | **10**<br>(0-3,600) | Minimum time after SafetyBriefing finishes before dimming for a night departure. |
+| `fallback_daylight_start_hour` | **6**<br>(0-24) | Daylight starts at this local simulator hour. |
+| `fallback_daylight_end_hour` | **18**<br>(0-24) | Daylight ends after this hour. The exact boundary still counts as daylight. |
+| `call_cabin_secure_takeoff_delay_seconds` | **5**<br>(0-3,600) | Minimum time after CrewSeatsTakeoff finishes. A long delay can miss the remaining time on the ground. |
+| `after_takeoff_delay_seconds` | **120**<br>(0-3,600) | Minimum time after liftoff. The aircraft must also exceed the active AfterTakeoff altitude threshold. |
+| `after_takeoff_indicated_altitude_feet` | **0**<br>(0-50,000) | A positive value replaces the AGL threshold. Zero restores it. |
+
+### Choosing an AfterTakeoff altitude
+
+By default, `after_takeoff_indicated_altitude_feet` is **0**, so AfterTakeoff uses your saved [height above ground (AGL)](#tweaks-timing). If you prefer the cockpit altimeter, choose a positive value in feet that you expect to exceed during the climb. Returning to **0** restores the saved AGL setting.
+
+> **Example.** Suppose you plan to cruise at 30,000 ft and want the call as you climb past 18,000 ft indicated. With the override set to `18000`, the call still waits at exactly 18,000 ft. It can play once you climb above that altitude and the takeoff delay has elapsed.
+
+The AGL control accepts whole feet from 500 to 2,147,483,647 and defaults to 3,000 ft. The app rejects readings above 100,000 ft AGL, so a threshold of 100,000 ft or higher prevents automatic playback in AGL mode.
+
+<!-- page: advanced-tweaks-seatbelts | H5. Seatbelts -->
+## Seatbelts
+
+A cooldown limits how soon an automatic call can repeat. The app still needs to detect the relevant switch change. You can also request a [manual seatbelt call](#toolbar).
+
+| Setting | Default (range) | Effect |
+| --- | --- | --- |
+| `fasten_seatbelt_cooldown_seconds` | **120**<br>(0-3,600) | Minimum time between automatic seatbelt sign on reminders. A new switch transition is required. |
+| `seatbelt_sign_off_cooldown_seconds` | **120**<br>(0-3,600) | Minimum time between automatic seatbelt sign off calls. A new switch transition is required. |
+| `descent_seatbelts_cooldown_seconds` | **300**<br>(0-3,600) | Secondary cooldown after DescentSeatbelts. Shortening it does not override the once-per-flight rule. |
+| `descent_seatbelts_vertical_speed_fpm` | **-500**<br>(-10,000 to -1) | Vertical speed must stay below this signed rate for the altitude trigger. The landing light trigger is independent. |
+| `descent_seatbelts_sustain_seconds` | **10**<br>(0-3,600) | Continuous descent required below the indicated altitude threshold. Larger values can delay the seatbelt call. |
+
+### Read a signed descent rate
+
+Vertical speed is negative during descent. With the default threshold of **-500 ft/min**, a reading of **-600** qualifies and **-500** does not. The aircraft must remain below the [descent detection altitude](#tweaks-timing) and descend faster than the threshold for the full interval.
+
+During descent or approach, switching on the landing lights can trigger DescentSeatbelts independently. The other [flight sequence requirements](#flight-steps-arrival) still apply.
+
+<!-- page: advanced-tweaks-landing | H6. Landing -->
+## Landing
+
+Set the basic **Crew Seat Landing AGL (ft)** and **AfterLanding delay (min)** on the [Tweaks tab](#tweaks-timing). These advanced values adjust the remaining checks.
+
+| Setting | Default (range) | Effect |
+| --- | --- | --- |
+| `crew_seats_landing_vertical_speed_fpm` | **-300**<br>(-10,000 to -1) | CrewSeatsLanding needs a vertical speed below this rate in ft/min, landing lights on and height below the configured limit. |
+| `call_cabin_secure_landing_delay_seconds` | **10**<br>(0-3,600) | Minimum time after CrewSeatsLanding finishes before the cabin secure call. |
+| `call_cabin_secure_landing_offset_feet` | **2000**<br>(0-50,000) | Add this many feet to the crew seating height to get the upper limit for the cabin secure call. |
+| `after_landing_ground_speed_knots` | **15**<br>(0.1-200) | AfterLanding becomes eligible on the ground strictly below this speed after the landing sequence. Any configured arrival delay starts then. |
+
+### Cabin secure height
+
+With the default crew seating height of 3,000 ft above ground and an offset of 2,000 ft, the aircraft must be below 5,000 ft AGL. The preceding call must finish and the delay must elapse. Enabled landing dimming also comes first.
+
+### When the arrival delay starts
+
+The aircraft must be on the ground, the app must recognize the arrival, and it must have handled CrewSeatsLanding or CallCabinSecureLanding. At the default limit, **15 knots** still waits and **14 knots** qualifies. Only then can the separate delay begin. See [how to change the limit](#advanced-tweaks).
+
+<!-- page: advanced-tweaks-milestones | H7. Cruise milestones -->
+## Cruise milestones
+
+The app compares your altitude with the planned SimBrief cruise altitude. The climb and descent checks have separate timers. Both use the same altitude tolerance.
+
+| Setting | Default (range) | Effect |
+| --- | --- | --- |
+| `cruise_altitude_tolerance_feet` | **1000**<br>(0-50,000) | Allowed difference above or below planned cruise altitude for both cruise and descent detection. |
+| `top_of_climb_sustain_seconds` | **20**<br>(0-3,600) | Time within cruise altitude tolerance before the top of climb and cabin service calls become eligible. |
+| `top_of_descent_cruise_seconds` | **30**<br>(0-3,600) | Time within cruise altitude tolerance needed to establish cruise before detecting descent. |
+| `top_of_descent_min_progress_percent` | **25**<br>(0-100) | Minimum percentage of planned flight time elapsed before descent detection. |
+| `top_of_descent_min_drop_feet` | **500**<br>(0-50,000) | Minimum drop below planned cruise altitude for descent detection. |
+| `top_of_descent_vertical_speed_fpm` | **-500**<br>(-10,000 to -1) | Vertical speed must be below this signed rate to detect descent from established cruise. |
+
+### How the two timers work
+
+For a planned cruise altitude of 35,000 ft, the default tolerance gives a band from 34,000 to 36,000 ft. Once the app has handled AfterTakeoff, 20 seconds in this band can qualify [TopOfClimbPilot](#flight-steps-arrival) and [CabinService](#additional-announcements). The app needs 30 seconds in the band to establish cruise for descent detection.
+
+The descent check also needs enough elapsed time, altitude loss and descent rate. [Short-flight compensation](#advanced-tweaks-bands) leaves this elapsed-time check unchanged.
+
+<!-- page: advanced-tweaks-elapsed | H8. Cruise elapsed announcements -->
+## Cruise elapsed announcements
+
+For [percentage recordings](#cruise-timing), the app compares elapsed simulator air time with the planned flight duration. The guard checks the percentage in the recording name.
+
+| Setting | Default (range) | Effect |
+| --- | --- | --- |
+| `cruise_elapsed_check_seconds` | **60**<br>(1-3,600) | Minimum interval between checks for a crossed cruise audio milestone. Longer intervals can skip intermediate calls. |
+| `cruise_elapsed_guard_from_percent` | **40**<br>(0-100) | Starting at this milestone percentage, suppress cruise calls at low altitude or during rapid descent. |
+| `cruise_elapsed_guard_min_agl_feet` | **10000**<br>(0-50,000) | Suppress guarded cruise calls below this height above ground. |
+| `cruise_elapsed_guard_vertical_speed_fpm` | **-500**<br>(-10,000 to -1) | Suppress guarded cruise calls when vertical speed is below this signed rate. |
+| `cruise_elapsed_max_clock_step_seconds` | **600**<br>(1-3,600) | Ignore larger jumps in simulator time. |
+| `cruise_elapsed_clock_jump_pause_seconds` | **120**<br>(0-3,600) | Pause cruise elapsed checks for this long after an ignored simulator clock jump. |
+
+### Why a recording might be skipped
+
+With the defaults, a 40% recording is subject to the height and descent checks. A 30% recording is below the guard threshold. If you cross several milestones between checks, only the highest eligible available recording plays.
+
+A clock step greater than 600 seconds is ignored by default. The app pauses checks for 120 seconds. Reducing the step limit can exclude time during accelerated flight. Raising it can count a manual clock change as flight time.
+
+<!-- page: advanced-tweaks-bands | H9. Short-flight compensation -->
+## Short-flight compensation
+
+The app rounds the planned flight time to minutes and selects the highest band whose minimum is met. Shorter flights use band 1. Keep the four minimums in strictly increasing order.
+
+Each shift adds percentage points to displayed progress and cruise audio milestones. The flight durations below assume the default band boundaries.
+
+| Setting | Default (range) | Effect |
+| --- | --- | --- |
+| `cruise_band_2_min_minutes` | **20**<br>(1-1,440) | Start band 2 at this many minutes. |
+| `cruise_band_3_min_minutes` | **30**<br>(1-1,440) | Start band 3 at this many minutes. |
+| `cruise_band_4_min_minutes` | **45**<br>(1-1,440) | Start band 4 at this many minutes. |
+| `cruise_band_5_min_minutes` | **60**<br>(1-1,440) | Start band 5 at this many minutes. |
+| `cruise_band_1_shift_percent` | **22**<br>(0-100) | Shift for flights of under 20 minutes. |
+| `cruise_band_2_shift_percent` | **18**<br>(0-100) | Shift for flights of 20-29 minutes. |
+| `cruise_band_3_shift_percent` | **14**<br>(0-100) | Shift for flights of 30-44 minutes. |
+| `cruise_band_4_shift_percent` | **12**<br>(0-100) | Shift for flights of 45-59 minutes. |
+| `cruise_band_5_shift_percent` | **0**<br>(0-100) | Shift for flights of 60 minutes or longer. |
+
+### A 35-minute flight
+
+At the defaults, 35 minutes falls in band 3. The app adds **14 percentage points** to both displayed progress and cruise audio progress. At **36%** elapsed, the display reaches **50%** and `CruiseElapsed50Percent.ogg` can play if the [cruise checks](#advanced-tweaks-elapsed) allow it.
+
+Large shifts can skip early calls. [Top of descent](#advanced-tweaks-milestones) still uses the actual elapsed percentage.

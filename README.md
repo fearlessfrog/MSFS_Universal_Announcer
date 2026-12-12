@@ -50,7 +50,7 @@ Click a screenshot to view it full size. The [user manual](https://fearlessfrog.
 
 ## Quick start
 
-1. **[Download a release](https://github.com/fearlessfrog/MSFS_Universal_Announcer/releases)** and extract the whole application ZIP into its own writable folder. Run `UniversalAnnouncer.exe`; look in the Windows system tray if the window is hidden. Use a build whose release notes include the features you need; this manual covers v1.0.3.2 and the X-Plane beta.
+1. **[Download a release](https://github.com/fearlessfrog/MSFS_Universal_Announcer/releases)** and extract the whole application ZIP into its own writable folder. Run `UniversalAnnouncer.exe`; look in the Windows system tray if the window is hidden. Use a build whose release notes include the features you need; this manual covers v1.0.3.3 and the X-Plane beta.
 2. **Load a flight** in your simulator; the app detects it automatically. Check Status for the connection. For the optional MSFS toolbar, install the matching supplied toolbar package in Community; the main app stays outside Community.
 3. **Set up sounds** with Sound Files > Run setup… to download the starter pack or select existing files. You can also use compatible community packs or [generate your own announcements](https://fearlessfrog.github.io/MSFS_Universal_Announcer/manual/#generated). No copyrighted Fenix announcement pack is bundled with the app.
 4. **Check your flight and audio:** fetch your latest SimBrief plan, or set airline/aircraft overrides on Status. Choose an audio device and preview a recording.

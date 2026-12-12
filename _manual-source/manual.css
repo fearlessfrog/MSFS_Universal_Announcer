@@ -86,6 +86,16 @@ thead { display:table-header-group; }
 @media (max-width:650px) { .screenshot--tray,.screenshot--discord { float:none; width:220px; max-width:100%; margin:15px auto; } }
 @media print {
   .screenshot--tray, .screenshot--discord { float:right; width:var(--print-image-width); margin:0 0 4mm 6mm; }
-  .contents a { padding:1.45mm 0; }
+  .contents a { padding:.78mm 0; }
   .cover .small { margin-top:3mm; }
+}
+
+/* Leave enough space for searchable setting names in Appendix H. */
+[id^="advanced-tweaks-"] :is(th,td):first-child { width:44%; }
+[id^="advanced-tweaks-"] :is(th,td):nth-child(2) { width:18%; }
+@media screen and (max-width:760px) {
+  [id^="advanced-tweaks-"] :is(table,tbody,thead) { display:block; }
+  [id^="advanced-tweaks-"] tr { display:grid; grid-template-columns:34% 66%; }
+  [id^="advanced-tweaks-"] tr > :is(th,td):first-child { grid-column:1 / -1; width:auto; background:#edf5f5; }
+  [id^="advanced-tweaks-"] tr > :is(th,td):nth-child(2) { width:auto; }
 }
